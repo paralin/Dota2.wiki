@@ -102,3 +102,20 @@ Here is a snapshot of the network config as of 6/20/2015:
 	}
 }
 ```
+
+## Message Format
+
+All messages are a ESteamDatagramMsgID, then length. Any of the protobufs named after ESteamDatagramMsgIDs can then be directly parsed after the length prefix.
+
+### DatagramDataRouterToClient
+
+Minimum length 12 bytes.
+
+This message can contain an embedded stats message (StatsRouterToClient). 
+
+Bit list:
+
+1 - If this & 2 -> contains an embedded StatsRouterToClient protobuf.
+7-10 - Session cookie (4 byte word)
+11 - If this & 0x80u != 0 -> varint-encoded channel number (not supported yet by the client)
+13 - 
