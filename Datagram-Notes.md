@@ -116,6 +116,8 @@ This message can contain an embedded stats message (StatsRouterToClient).
 Bit list:
 
 1 - If this & 2 -> contains an embedded StatsRouterToClient protobuf.
+2 - (buf[2] | 0x100u) if 1 -> 
+somewhere in here a varint stats message size
 7-10 - Session cookie (4 byte word)
 11 - If this & 0x80u != 0 -> varint-encoded channel number (not supported yet by the client)
-13 - 
+12 - 
